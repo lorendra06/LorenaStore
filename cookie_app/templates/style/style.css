@@ -1,0 +1,295 @@
+/* ── Color Palette ── */
+:root {
+    --nav-bg: #2c3e50;
+    --body-bg: #f4f7f6;
+    --logo-color: #f39c12;
+    --card-bg: #ffffff;
+}
+
+body {
+    background-color: var(--body-bg);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* ── Navbar & Footer ── */
+.custom-navbar, .custom-footer {
+    background-color: var(--nav-bg) !important;
+}
+
+.nav-link, .footer-text {
+    color: rgba(255, 255, 255, 0.8) !important;
+    transition: 0.3s;
+}
+
+.nav-link:hover {
+    color: #fff !important;
+}
+
+.logo-text {
+    color: var(--logo-color) !important;
+    font-weight: bold;
+    font-size: 1.5rem;
+}
+
+/* ── Main Title ── */
+.main-title {
+    color: var(--nav-bg);
+    letter-spacing: -1px;
+}
+
+/* ── Cards ── */
+.login-card {
+    background-color: var(--card-bg);
+    border-radius: 12px;
+}
+
+/* ── Password Input highlight ── */
+.password-input {
+    background-color: #e8f0fe !important;
+}
+
+/* ── Responsive ── */
+@media (max-width: 768px) {
+    .main-title {
+        font-size: 2rem;
+    }
+}
+
+/* ── Field Hints ── */
+.field-hint {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    background: #f0f7ff;
+    border-left: 3px solid #4a90d9;
+    border-radius: 0 6px 6px 0;
+    padding: 8px 12px;
+    font-size: 0.78rem;
+    color: #3a6a9e;
+    line-height: 1.5;
+    margin-top: 6px;
+}
+
+.field-hint ul {
+    margin: 0;
+    padding-left: 1.2rem;
+    list-style: none;
+}
+
+.field-hint ul li::before {
+    content: "•";
+    color: #4a90d9;
+    font-weight: bold;
+    margin-right: 6px;
+}
+
+.field-hint .hint-icon {
+    font-size: 0.85rem;
+    margin-top: 1px;
+    flex-shrink: 0;
+}
+
+/* ── Field Errors ── */
+.field-error {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: #fff5f5;
+    border-left: 3px solid #e05252;
+    border-radius: 0 6px 6px 0;
+    padding: 8px 12px;
+    font-size: 0.78rem;
+    color: #c0392b;
+    font-weight: 500;
+    margin-top: 6px;
+}
+
+.field-error .error-icon {
+    font-size: 0.85rem;
+    flex-shrink: 0;
+}
+
+/* ── Register: Role Selector ── */
+.role-selector {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 1.5rem;
+}
+
+.role-btn {
+    flex: 1;
+    padding: 10px 8px;
+    border: 2px solid #ced4da;
+    border-radius: 10px;
+    background: #fff;
+    cursor: pointer;
+    text-align: center;
+    transition: all 0.2s ease;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: #6c757d;
+}
+
+.role-btn .role-icon {
+    display: block;
+    font-size: 1.6rem;
+    margin-bottom: 4px;
+}
+
+.role-btn:hover {
+    border-color: #86b7fe;
+    color: #0d6efd;
+    background: #f0f7ff;
+}
+
+.role-btn.active {
+    border-color: #0d6efd;
+    background: #0d6efd;
+    color: #fff;
+    box-shadow: 0 2px 8px rgba(13, 110, 253, 0.3);
+}
+
+/* ── Navbar User Avatar & Dropdown ── */
+.user-avatar {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background-color: var(--logo-color);
+    color: #fff;
+    font-weight: 700;
+    font-size: 0.85rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.user-nav-btn {
+    color: rgba(255, 255, 255, 0.85) !important;
+    padding: 4px 8px !important;
+    border-radius: 8px;
+    transition: background 0.2s;
+}
+
+.user-nav-btn:hover {
+    background: rgba(255, 255, 255, 0.1);
+    color: #fff !important;
+}
+
+.user-nav-name {
+    font-weight: 600;
+    font-size: 0.9rem;
+}
+
+.badge-role {
+    font-size: 0.65rem;
+    font-weight: 700;
+    padding: 2px 7px;
+    border-radius: 20px;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+}
+
+.badge-role.merchant {
+    background-color: var(--logo-color);
+    color: #fff;
+}
+
+.badge-role.buyer {
+    background-color: #0d6efd;
+    color: #fff;
+}
+
+/* Register button in navbar */
+.btn-register {
+    background-color: var(--logo-color);
+    color: #fff !important;
+    font-weight: 600;
+    font-size: 0.875rem;
+    padding: 5px 14px;
+    border-radius: 8px;
+    transition: background 0.2s;
+}
+
+.btn-register:hover {
+    background-color: #e08e0b;
+    color: #fff !important;
+}
+
+/* Dropdown tweaks */
+.dropdown-menu {
+    border: none;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.12);
+    border-radius: 10px;
+    min-width: 200px;
+}
+
+.dropdown-item {
+    font-size: 0.875rem;
+    padding: 8px 16px;
+    border-radius: 6px;
+    margin: 2px 4px;
+    width: auto;
+}
+
+.dropdown-item:hover {
+    background-color: #f0f7ff;
+}
+
+/* ── Cart Badge ── */
+.cart-icon-wrapper {
+    position: relative;
+    display: inline-block;
+    font-size: 1.2rem;
+}
+
+.cart-badge {
+    position: absolute;
+    top: -6px;
+    right: -8px;
+    background: #e05252;
+    color: #fff;
+    font-size: 0.6rem;
+    font-weight: 700;
+    min-width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 3px;
+    line-height: 1;
+}
+
+.cart-badge-inline {
+    background: #e05252;
+    color: #fff;
+    font-size: 0.65rem;
+    font-weight: 700;
+    padding: 1px 6px;
+    border-radius: 10px;
+    margin-left: 4px;
+}
+
+/* ── Review Badges ── */
+.badge-verified {
+    background: #e8f5e9;
+    color: #2e7d32;
+    font-size: 0.7rem;
+    font-weight: 600;
+    padding: 2px 8px;
+    border-radius: 20px;
+    border: 1px solid #a5d6a7;
+}
+
+.badge-unverified {
+    background: #f5f5f5;
+    color: #9e9e9e;
+    font-size: 0.7rem;
+    font-weight: 600;
+    padding: 2px 8px;
+    border-radius: 20px;
+    border: 1px solid #e0e0e0;
+}

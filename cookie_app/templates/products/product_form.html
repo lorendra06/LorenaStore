@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+
+{% block title %}{{ page_title }} - Lorena Store{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-6 col-lg-4">
+        <div class="card login-card shadow-lg border-0">
+            <div class="card-body p-5">
+                <h3 class="text-center mb-4">📦 {{ page_title }}</h3>
+
+                <form method="post">
+                    {% csrf_token %}
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">Product Name</label>
+                        <input type="text" name="name" class="form-control"
+                               value="{{ product.name|default:'' }}" placeholder="Enter product name" required>
+                    </div>
+                    <div class="mb-4">
+                        <label class="form-label fw-bold">Price ($)</label>
+                        <input type="number" name="price" step="0.01" min="0" class="form-control"
+                               value="{{ product.price|default:'' }}" placeholder="0.00" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary w-100 fw-bold py-2 mb-3">
+                        {% if product %}Update Product{% else %}Add Product{% endif %}
+                    </button>
+                </form>
+
+                <hr>
+
+                <div class="text-center mt-3">
+                    {% if store %}
+                        <a href="{% url 'product_list' store.id %}" class="small text-muted">← Back to Products</a>
+                    {% else %}
+                        <a href="{% url 'store_list' %}" class="small text-muted">← Back to Stores</a>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

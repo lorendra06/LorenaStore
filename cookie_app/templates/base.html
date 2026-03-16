@@ -1,0 +1,124 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Lorena Store{% endblock %}</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" type="text/css" href="{% static 'style.css' %}">
+    {% block extra_css %}{% endblock %}
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg custom-navbar shadow-sm">
+        <div class="container">
+            <a class="navbar-brand logo-text" href="{% url 'home' %}">LS Logo</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+                <ul class="navbar-nav align-items-center">
+
+                    {% if user.is_authenticated %}
+                        {% if user.is_merchant %}
+                            <!-- Merchant nav -->
+                            <li class="nav-item">
+                                <a class="nav-link" href="{% url 'store_list' %}">My Stores</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" href="{% url 'all_products' %}">All Products</a>
+                            </li>
+                        {% else %}
+                            <!-- Buyer nav -->
+                            <li class="nav-item">
+                                <a class="nav-link" href="{% url 'all_products' %}">Products</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" href="{% url 'shopping_cart' %}">
+                                    <span class="cart-icon-wrapper">
+                                        🛒
+                                        {% if cart_item_count and cart_item_count > 0 %}
+                                            <span class="cart-badge">{{ cart_item_count }}</span>
+                                        {% endif %}
+                                    </span>
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" href="{% url 'order_list' %}">My Orders</a>
+                            </li>
+                        {% endif %}
+
+                        <!-- User dropdown -->
+                        <li class="nav-item dropdown ms-2">
+                            <a class="nav-link dropdown-toggle d-flex align-items-center gap-2 user-nav-btn"
+                               href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                <div class="user-avatar">
+                                    {{ user.username|slice:":1"|upper }}
+                                </div>
+                                <span class="user-nav-name">{{ user.username }}</span>
+                                {% if user.is_merchant %}
+                                    <span class="badge-role merchant">Merchant</span>
+                                {% else %}
+                                    <span class="badge-role buyer">Buyer</span>
+                                {% endif %}
+                            </a>
+                            <ul class="dropdown-menu dropdown-menu-end">
+                                <li>
+                                    <span class="dropdown-item-text text-muted small">
+                                        Signed in as <strong>{{ user.username }}</strong>
+                                    </span>
+                                </li>
+                                <li><hr class="dropdown-divider"></li>
+                                {% if user.is_merchant %}
+                                    <li><a class="dropdown-item" href="{% url 'store_list' %}">🏪 My Stores</a></li>
+                                    <li><a class="dropdown-item" href="{% url 'create_store' %}">➕ New Store</a></li>
+                                {% else %}
+                                    <li>
+                                        <a class="dropdown-item" href="{% url 'shopping_cart' %}">
+                                            🛒 My Cart
+                                            {% if cart_item_count and cart_item_count > 0 %}
+                                                <span class="cart-badge-inline">{{ cart_item_count }}</span>
+                                            {% endif %}
+                                        </a>
+                                    </li>
+                                    <li><a class="dropdown-item" href="{% url 'order_list' %}">📦 My Orders</a></li>
+                                {% endif %}
+                                <li><hr class="dropdown-divider"></li>
+                                <li>
+                                    <form method="post" action="{% url 'logout' %}">
+                                        {% csrf_token %}
+                                        <button type="submit" class="dropdown-item text-danger fw-bold">
+                                            🚪 Log Out
+                                        </button>
+                                    </form>
+                                </li>
+                            </ul>
+                        </li>
+
+                    {% else %}
+                        <li class="nav-item">
+                            <a class="nav-link" href="{% url 'login' %}">Login</a>
+                        </li>
+                        <li class="nav-item ms-2">
+                            <a class="btn btn-register" href="{% url 'register' %}">Register</a>
+                        </li>
+                    {% endif %}
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <main class="container my-5 flex-grow-1">
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer class="custom-footer py-3 mt-auto">
+        <div class="container text-center">
+            <span class="footer-text">© 2026 Lorena Store</span>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

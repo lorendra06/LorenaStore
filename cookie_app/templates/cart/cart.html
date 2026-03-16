@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+
+{% block title %}My Cart - Lorena Store{% endblock %}
+
+{% block content %}
+<div class="row justify-content-between align-items-center mb-4">
+    <div class="col">
+        <h2 class="fw-bold main-title">🛒 My Cart</h2>
+    </div>
+</div>
+
+{% if cart_items %}
+    {% for item in cart_items %}
+    <div class="card login-card shadow-sm border-0 mb-3">
+        <div class="card-body p-4 d-flex justify-content-between align-items-center">
+            <div>
+                <h6 class="fw-bold mb-1">{{ item.product.name }}</h6>
+                <p class="text-muted small mb-0">Qty: {{ item.quantity }} × ${{ item.product.price }}</p>
+            </div>
+            <div class="d-flex align-items-center gap-3">
+                <span class="text-primary fw-bold">${{ item.product.price }}</span>
+                <a href="{% url 'del_product_from_cart' item.product.id %}" class="btn btn-outline-danger btn-sm">Remove</a>
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+
+    <div class="d-flex justify-content-between mt-4">
+        <form method="post" action="{% url 'clear_cart' %}">
+            {% csrf_token %}
+            <button type="submit" class="btn btn-outline-danger fw-bold">Clear Cart</button>
+        </form>
+        <a href="{% url 'checkout' %}" class="btn btn-primary fw-bold px-4">Checkout →</a>
+    </div>
+{% else %}
+    <div class="text-center mt-5">
+        <p class="text-muted">Your cart is empty.</p>
+        <a href="{% url 'all_products' %}" class="btn btn-primary fw-bold">Browse Products</a>
+    </div>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="row justify-content-center align-items-center min-vh-75">
+    <div class="col-12 text-center mb-4">
+        <h1 class="display-4 fw-bold main-title">Lorena Store</h1>
+    </div>
+
+    <div class="col-md-6 col-lg-4">
+        <div class="card login-card shadow-lg border-0">
+            <div class="card-body p-5">
+                <h3 class="text-center mb-4">🔑 Login</h3>
+
+                {% if error %}
+                    <div class="field-error mb-3">
+                        <span class="error-icon">⚠️</span>
+                        <span>{{ error }}</span>
+                    </div>
+                {% endif %}
+
+                <form method="post">
+                    {% csrf_token %}
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">Username</label>
+                        <input type="text" name="username" class="form-control" required>
+                    </div>
+                    <div class="mb-4">
+                        <label class="form-label fw-bold">Password</label>
+                        <input type="password" name="password" class="form-control password-input" required>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary w-100 fw-bold py-2 mb-3">Log In</button>
+                </form>
+
+                <hr>
+
+                <div class="text-center mt-3">
+                    <p class="small">Don't have an account? <a href="{% url 'register' %}" class="fw-bold">Register here</a></p>
+                    <div class="d-flex justify-content-between px-2">
+                        <a href="{% url 'forgot_username' %}" class="small text-muted">Forgot Username?</a>
+                        <a href="{% url 'password_reset' %}" class="small text-muted">Forgot Password?</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

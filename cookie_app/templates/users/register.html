@@ -1,0 +1,86 @@
+{% extends "base.html" %}
+
+{% block title %}Register - Lorena Store{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center align-items-center min-vh-75">
+    <div class="col-12 text-center mb-4">
+        <h1 class="display-4 fw-bold main-title">Lorena Store</h1>
+    </div>
+
+    <div class="col-md-6 col-lg-4">
+        <div class="card login-card shadow-lg border-0">
+            <div class="card-body p-5">
+                <h3 class="text-center mb-4">📝 Register</h3>
+
+                <!-- Role Selector -->
+                <div class="role-selector">
+                    <button type="button" class="role-btn active" id="btn-buyer" onclick="selectRole('buyer')">
+                        <span class="role-icon">🛍️</span>
+                        Buyer
+                    </button>
+                    <button type="button" class="role-btn" id="btn-merchant" onclick="selectRole('merchant')">
+                        <span class="role-icon">🏪</span>
+                        Merchant
+                    </button>
+                </div>
+
+                <form method="post">
+                    {% csrf_token %}
+                    <input type="hidden" name="role" id="role-input" value="buyer">
+
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">Username</label>
+                        <input type="text" name="username" class="form-control" required>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">Email</label>
+                        <input type="email" name="email" class="form-control" placeholder="Enter your email" required>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">Password</label>
+                        <input type="password" name="password1" class="form-control" required>
+                    </div>
+                    <div class="mb-4">
+                        <label class="form-label fw-bold">Password confirmation</label>
+                        <input type="password" name="password2" class="form-control" required>
+                    </div>
+
+                    {% if form.errors %}
+                        {% for field in form %}
+                            {% for error in field.errors %}
+                                <div class="field-error mb-2">
+                                    <span class="error-icon">⚠️</span>
+                                    <span><strong>{{ field.label }}:</strong> {{ error }}</span>
+                                </div>
+                            {% endfor %}
+                        {% endfor %}
+                        {% for error in form.non_field_errors %}
+                            <div class="field-error mb-2">
+                                <span class="error-icon">⚠️</span>
+                                <span>{{ error }}</span>
+                            </div>
+                        {% endfor %}
+                    {% endif %}
+
+                    <button type="submit" class="btn btn-primary w-100 fw-bold py-2 mb-3">Sign Up</button>
+                </form>
+
+                <hr>
+
+                <div class="text-center mt-3">
+                    <p class="mb-0 small">Already have an account? <a href="{% url 'login' %}" class="fw-bold">Log in here</a></p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    function selectRole(role) {
+        document.getElementById('role-input').value = role;
+        document.getElementById('btn-buyer').classList.toggle('active', role === 'buyer');
+        document.getElementById('btn-merchant').classList.toggle('active', role === 'merchant');
+    }
+</script>
+{% endblock %}

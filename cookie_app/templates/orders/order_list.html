@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+
+{% block title %}{{ page_title }} - Lorena Store{% endblock %}
+
+{% block content %}
+<h3 class="fw-bold mb-4">📦 My Orders</h3>
+
+{% if orders_with_items %}
+    {% for entry in orders_with_items %}
+    <div class="card border-0 shadow-sm mb-4">
+        <div class="card-header d-flex justify-content-between align-items-center"
+             style="background: #f8f9fa;">
+            <span class="fw-bold small">Order #{{ entry.order.id }}</span>
+            <span class="text-muted small">
+                {{ entry.order.created_at|date:"d M Y, H:i" }}
+            </span>
+        </div>
+        <div class="card-body p-0">
+            <table class="table table-borderless mb-0">
+                <thead style="background: #f0f4ff;">
+                    <tr>
+                        <th class="ps-3 small">Product</th>
+                        <th class="small text-center">Qty</th>
+                        <th class="small text-end">Unit Price</th>
+                        <th class="small text-end pe-3">Subtotal</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for item in entry.items %}
+                    <tr>
+                        <td class="ps-3 small fw-bold">
+                            {{ item.product.name }}
+                        </td>
+                        <td class="small text-center">
+                            x{{ item.quantity }}
+                        </td>
+                        <td class="small text-end">
+                            ${{ item.price }}
+                        </td>
+                        <td class="small text-end pe-3 text-primary fw-bold">
+                            ${{ item.subtotal }}
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+                <tfoot style="border-top: 2px solid #dee2e6;">
+                    <tr>
+                        <td colspan="3" class="ps-3 fw-bold">Total</td>
+                        <td class="text-end pe-3 fw-bold text-primary">
+                            ${{ entry.order.total_price }}
+                        </td>
+                    </tr>
+                </tfoot>
+            </table>
+        </div>
+    </div>
+    {% endfor %}
+{% else %}
+    <p class="text-muted">You have no orders yet.</p>
+{% endif %}
+{% endblock %}

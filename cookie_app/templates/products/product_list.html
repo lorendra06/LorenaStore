@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+
+{% block title %}{{ page_title }} - Lorena Store{% endblock %}
+
+{% block content %}
+<div class="row justify-content-between align-items-center mb-4">
+    <div class="col">
+        <h2 class="fw-bold main-title">🛒 {{ store.name }}</h2>
+        <p class="text-muted small">{{ products.count }} product(s)</p>
+    </div>
+    {% if request.user == store.owner %}
+    <div class="col-auto">
+        <a href="{% url 'product_create' store.id %}" class="btn btn-primary fw-bold">+ Add Product</a>
+    </div>
+    {% endif %}
+</div>
+
+{% if products %}
+    <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
+        {% for product in products %}
+        <div class="col">
+            <div class="card login-card shadow-sm border-0 h-100">
+                <div class="card-body p-4">
+                    <h5 class="fw-bold mb-1">{{ product.name }}</h5>
+                    <p class="text-primary fw-bold mb-3">${{ product.price }}</p>
+                    <a href="{% url 'product_detail' store.id product.id %}" class="btn btn-outline-primary btn-sm w-100">View Details</a>
+                </div>
+                {% if request.user == store.owner %}
+                <div class="card-footer bg-transparent border-0 pb-3 px-4 d-flex gap-2">
+                    <a href="{% url 'product_update' product.id %}" class="btn btn-outline-secondary btn-sm flex-fill">Edit</a>
+                    <a href="{% url 'product_delete' product.id %}" class="btn btn-outline-danger btn-sm flex-fill">Delete</a>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+{% else %}
+    <div class="text-center mt-5">
+        <p class="text-muted">No products in this store yet.</p>
+        {% if request.user == store.owner %}
+            <a href="{% url 'product_create' store.id %}" class="btn btn-primary fw-bold">Add first product</a>
+        {% endif %}
+    </div>
+{% endif %}
+
+<div class="mt-4">
+    <a href="{% url 'store_list' %}" class="small text-muted">← Back to Stores</a>
+</div>
+{% endblock %}

@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+
+{% block title %}All Products - Lorena Store{% endblock %}
+
+{% block content %}
+<div class="row justify-content-between align-items-center mb-4">
+    <div class="col">
+        <h2 class="fw-bold main-title">🛍️ All Products</h2>
+        <p class="text-muted small">{{ products.count }} product(s) available</p>
+    </div>
+</div>
+
+{% if products %}
+    <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
+        {% for product in products %}
+        <div class="col">
+            <div class="card login-card shadow-sm border-0 h-100">
+                <div class="card-body p-4">
+                    <h5 class="fw-bold mb-1">{{ product.name }}</h5>
+                    <p class="text-muted small mb-2">{{ product.store.name }}</p>
+                    <p class="text-primary fw-bold mb-3">${{ product.price }}</p>
+                    <a href="{% url 'product_detail' product.store.id product.id %}" class="btn btn-outline-primary btn-sm w-100">View Details</a>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+{% else %}
+    <div class="text-center mt-5">
+        <p class="text-muted">No products available yet.</p>
+    </div>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+
+{% block title %}Stores - Lorena Store{% endblock %}
+
+{% block content %}
+<div class="row justify-content-between align-items-center mb-4">
+    <div class="col">
+        <h2 class="fw-bold main-title">🏪 Stores</h2>
+    </div>
+    {% if request.user.is_merchant %}
+    <div class="col-auto">
+        <a href="{% url 'create_store' %}" class="btn btn-primary fw-bold">+ New Store</a>
+    </div>
+    {% endif %}
+</div>
+
+{% if stores %}
+    <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
+        {% for store in stores %}
+        <div class="col">
+            <div class="card login-card shadow-sm border-0 h-100">
+                <div class="card-body p-4">
+                    <h5 class="fw-bold mb-1">{{ store.name }}</h5>
+                    <p class="text-muted small mb-3">by {{ store.owner.username }}</p>
+                    <a href="{% url 'product_list' store.id %}" class="btn btn-outline-primary btn-sm w-100">View Products</a>
+                </div>
+                {% if request.user == store.owner %}
+                <div class="card-footer bg-transparent border-0 pb-3 px-4 d-flex gap-2">
+                    <a href="{% url 'update_store' store.id %}" class="btn btn-outline-secondary btn-sm flex-fill">Edit</a>
+                    <a href="{% url 'delete_store' store.id %}" class="btn btn-outline-danger btn-sm flex-fill">Delete</a>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+{% else %}
+    <div class="text-center mt-5">
+        <p class="text-muted">No stores yet.</p>
+        {% if request.user.is_merchant %}
+            <a href="{% url 'create_store' %}" class="btn btn-primary fw-bold">Create your first store</a>
+        {% endif %}
+    </div>
+{% endif %}
+{% endblock %}
